@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest
       - run: python3 motor.py
-      - run: python3 escena.py
+      - run: python3 lago.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
