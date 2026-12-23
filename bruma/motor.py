@@ -29,14 +29,14 @@ def sound(path):
     low+=noise*(rng.uniform(-1,1)-low);s=low
    else:s=math.sin(2*math.pi*x*(f+.5*(f2-f)*u))
    mix[int(t*sr)+j]+=vol*s*min(1,x*128)*math.exp(-4*u)
- for t in [0,1.55,2.2,3.15,4.4]:
+ for t in [0,1.55,2.2,3.15,4.31]:
   hit(t,1.7,108,46,.25);hit(t,2,146,145,.095)
  for j in range(5):
   hit(.14+.286*j,.18,137,43,.2);hit(.14+.286*j,.22,0,0,.41,.23)
  for f in [798,1195,1597]:hit(1.94,1.83,f,f-12,.085)
  hit(2.31,1.1,95,37,.24);hit(3.96,.52,0,0,.34,.16)
- hit(4.29,.46,1530,71,.13);hit(4.39,1.6,0,0,1.12,.21)
- hit(4.4,1.5,123,29,.53);hit(4.44,1.5,1318,1318,.12)
+ hit(4.29,.46,1530,71,.13);hit(4.30,1.6,0,0,1.12,.21)
+ hit(4.31,1.5,123,29,.53);hit(4.35,1.5,1318,1318,.12)
  with wave.open(str(path),'wb') as w:
   w.setparams((1,2,sr,0,'NONE',''))
   w.writeframes(array.array('h',(int(31000*math.tanh(s)*min(1,(len(mix)-j)/9000)) for j,s in enumerate(mix))).tobytes())

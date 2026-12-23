@@ -1,4 +1,5 @@
 from math import *
+from .ritmo import recorrido as curve, pulso
 import random
 from . import tinta as lib
 b=[]
@@ -64,8 +65,9 @@ def face(t,alert=0):
  p('-2 21L17 41L-21 60Z','#713445')
  g(25,1,1,-8,(1+.27*alert)*(1-.95*exp(-((t-3.28)/.045)**2)))
  p('-17 -8Q4 -5 15 -4Q13 12 -4 8Z','#ffefd8',1.2)
+ g(-3*alert+3*pulso((t-3.31)/.18)*alert,1.9*alert)
  e(6+alert*1.5,1,6,D,8);e(6+alert*1.5,2,4.9,'#f84c1b',6)
- e(7,0,2.7,D,5);e(9,-1,1.8,W);l('4 6l4 -1',1.3,'#ffea3d')
+ e(7,0,2.7,D,5);e(9,-1,1.8,W);l('4 6l4 -1',1.3,'#ffea3d');end()
  p('-23 -13Q-1 -5 17 -7L13 -2Q-6 -3 -23 -13');end()
  p(f'1 {-23-alert*5}Q26 -13 41 {-9-alert*3}L37 -6Z')
  l('38 25l10 -2',1.7);l('41 30h4',1,'#9d3e44')
@@ -109,8 +111,9 @@ def ronin(t,run=0,strike=0):
   l('-18 13L41 13',3,'#97716c');end()
   l(f'{kx-12} {ky}l15 -4',4,'#936675')
  g(0,0,1,run*18+strike*.04)
+ g(6,78,1,27*a-19*run+12*sin(t*3)+strike*.48+(-52*ease((t-4.9)/.8) if t>=4.9 else 0));g(-6,-78)
  l('6 78Q-68 142 -159 119',36);l('6 78Q-68 142 -159 119',28,'#272945')
- e(-163,119,17,'#642f46',15,4)
+ e(-163,119,17,'#642f46',15,4);end();end()
  p('-52 39Q-103 52 -94 107L-77 166L-119 266Q-10 280 40 219L25 164Q78 66 4 44Z','#202543',4)
  for j in range(4):
   g(-32,85+j*19,1,6)
@@ -119,7 +122,7 @@ def ronin(t,run=0,strike=0):
  w=sin(t*8)*31;v=sin(t*8-2)*45
  p(f'-29 57C-144 {5+w} -200 {88+v} -364 {21+w}Q-272 {130+v} -167 83T-29 90Z','#ba193a',3)
  p(f'-44 60Q-84 {23+w} -193 66T-317 {52+v}Q-192 100 -153 64T-44 74Z','#ff5639')
- face(t)
+ g(0,3*sin(t*5),1,2*cos(t*6)-strike*.11);face(t);end()
  p('-84 36Q-25 54 20 49L31 68Q-12 101 -94 65Z','#cc203b',3)
  p('-79 42Q-23 65 21 52L6 62L-32 67L-21 62Z','#ff6a36')
  g(-45,85,1,-26*a+strike)
@@ -148,22 +151,20 @@ def alien(t):
   p('4 42L23 36L5 90Z','#528498');end()
  e(0,-33,16,'#532148',35,3);e(0,-32,9,A,26);e(0,-32,4,D,21)
  end()
-def curve(u):
- u=max(0,min(1,u));return .16*u+.84*(1-cos(pi*u))/2
 def camera(t):
- if t<1.55:return 360*t,665-132*curve(t/1.55),3
- if t<2.2:return 560+88*t,570,10
+ if t<1.55:return 246*t+176*curve(t/1.55),665-132*curve(t/1.55),3
+ if t<2.2:return 696+58*curve((t-1.55)/.65),570,10
  if t<3.15:return 110*curve((t-2.2)/.95),690,4
- if t<3.9:return 510+44*t,688,12
+ if t<3.9:return 649+33*curve((t-3.15)/.75),688,12
  if t<4.9:return 130*curve(t-3.9),650,4
- return 150+42*(t-4.9),670,3
+ return 150+65*curve((t-4.9)/1.1),670,3
 zoom=1.0
 def actors(t):
  start()
  if t<1.55:
   v=curve(t/1.55)
   g(192+124*v,393-9*cos(t*22)-62*v,.87*(2.32*zoom)**v,-9);ronin(t,1);end()
-  x=750-760*t
+  x=750-2.11*(246*t+176*curve(t/1.55))
   if x>-180: p(f'{x} 0h118l-105 960h-92Z',D)
  elif t<2.2:
   v=curve((t-1.55)/.65)
@@ -182,9 +183,11 @@ def actors(t):
   g(220-190*v,458+20*v,5.8*(1.74*zoom)**v,-10);face(t,1-v);end()
   e(389-113*v,377,73*v,'url(#fire)')
  elif t<4.9:
-  u=t-3.9;v=curve(u);hit=ease((u-.24)/.31)
-  g(270,480,1.02+.25*sin(pi*u),-21+38*v);g(-270,-480)
-  g(401-101*v+320*ease((u-.52)/.61),401-125*hit,.74,36*hit);alien(t);end()
+  u=t-3.9;v=curve(u);hit=pulso((u-.24)/.31,.56,.36)
+  shake=exp(-13*max(0,u-.41))*sin(77*(u-.41)) if u>.49 else 0
+  g(270+18*shake,480-10*shake,1.02*1.24**sin(pi*v),-21+38*v+3*shake);g(-270,-480)
+  recoil=ease((u-.39)/.36)
+  g(401-101*v+320*ease((u-.45)/.61),401-125*recoil,.74,36*recoil);alien(t);end()
   g(12+342*v,475-111*sin(pi*u),.81,6);ronin(t,.65,-63*ease(u/.26)+108*hit);end()
   if .27<u<.86:
    g(211,452,.90,6+123*hit,o=ease((u-.27)/.12)*(1-ease((u-.54)/.32)))
@@ -195,16 +198,16 @@ def actors(t):
   end();end()
  else:
   v=curve((t-4.9)/1.1)
-  g(164+86*v,377+9*v+25*sin(4*pi*v)*(1-v),1.8*.55**v,8-11*v);ronin(t,0,0);end()
- if 4.39<t<4.53:
-  g(o=.92*(1-(t-4.39)/.14));rect(0,0,540,960,W);end()
+  g(164+86*v,377+9*v+17*sin(4*pi*(t-4.9))*(1-v),1.8*.55**v,8-11*v);ronin(t,0,39-26*pulso(v)+3*sin(4*t));end()
+ if 4.31<t<4.40:
+  g(o=.52*(1-(t-4.31)/.09));rect(0,0,540,960,W);end()
  q=random.Random(330)
  for j in range(66):
   x=(q.randrange(900)-t*q.randrange(30,167))%660-60;y=(q.randrange(1100)-t*q.randrange(22,105))%1080-60
   g(x,y,q.uniform(.22,1.35),100*t+j*12)
   p('-6 0Q-2 -6 9 1Q4 4 -6 0Z','#ffb34d' if j%3 else '#ff6747');end()
- if t>4.4:
-  u=t-4.4
+ if t>4.30:
+  u=t-4.30
   for i in range(91):
    g(346,380,1,q.randint(0,360),o=1-ease(u/1.6))
    r=q.uniform(30,570)*sqrt(u)
