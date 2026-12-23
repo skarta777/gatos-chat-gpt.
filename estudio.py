@@ -33,6 +33,9 @@ def sequence(plan,workers=8):
     return frames
 
 def run(plan,workers=8):
+    if plan['escena']=='bruma':
+        from bruma.motor import run as vertical
+        return vertical(plan,workers)
     start=perf_counter()
     frames=sequence(plan,workers)
     info={'plan':plan,'svg_s':round(perf_counter()-start,4)}
