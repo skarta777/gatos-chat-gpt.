@@ -31,7 +31,7 @@ def run(base=Path('.')):
             return path.name, 'ok'
         except Exception as err:
             return path.name, str(err)
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         log = dict(pool.map(worker,sorted((base/'cola').glob('*.json'))))
     questions = {k:v for k,v in log.items() if v!='ok'}
     for name, obj in [('registro',log),('dudas',questions)]:
