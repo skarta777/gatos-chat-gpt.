@@ -57,7 +57,7 @@ def layer(fn):
 
 if __name__=='__main__':
  start=perf_counter()
- out=Path(tempfile.mkdtemp(prefix='lote-'))
+ out=Path(tempfile.mkdtemp(prefix='lote-',dir='.'))
  with ThreadPoolExecutor(max_workers=4) as pool:
   for i,parts in enumerate(zip(*pool.map(layer,[fondo,cara,manos,fx]))):
    data=svg(''.join(parts))
